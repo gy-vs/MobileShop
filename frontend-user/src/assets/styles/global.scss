@@ -1,0 +1,451 @@
+// ============================================
+// MobileShop 全局样式 - 现代精致风格
+// ============================================
+
+// 重置样式
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  // 优化滚动行为
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  line-height: 1.6;
+  color: $color-gray-700;
+  background-color: $color-gray-50;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+// 禁止选择文本
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior-y: contain;
+}
+
+// 图片自适应
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+// 链接样式
+a {
+  color: $color-gray-800;
+  text-decoration: none;
+  transition: color $transition-fast;
+}
+
+// 输入框样式
+input, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  border: none;
+  outline: none;
+  background: none;
+  -webkit-appearance: none;
+  
+  &::placeholder {
+    color: $color-gray-400;
+  }
+}
+
+// 按钮重置
+button {
+  font-family: inherit;
+  font-size: inherit;
+  border: none;
+  outline: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+// 列表重置
+ul, ol {
+  list-style: none;
+}
+
+// 滚动条美化 (WebKit)
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $color-gray-300;
+  border-radius: 2px;
+}
+
+// 隐藏滚动条但保留滚动功能
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// ============================================
+// 通用工具类
+// ============================================
+
+// 文字截断
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-ellipsis-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+// 价格样式
+.price {
+  color: $color-danger;
+  font-weight: $font-weight-bold;
+  
+  &::before {
+    content: '¥';
+    font-size: 0.75em;
+    font-weight: $font-weight-semibold;
+    margin-right: 1px;
+  }
+}
+
+.price-original {
+  color: $color-gray-400;
+  text-decoration: line-through;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-normal;
+  
+  &::before {
+    content: '¥';
+  }
+}
+
+// Flex布局
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+// 安全区域
+.safe-area-bottom {
+  padding-bottom: $safe-area-bottom;
+}
+
+// ============================================
+// Bootstrap 覆盖 - 现代风格
+// ============================================
+
+// 主按钮 - 渐变黑
+.btn-primary {
+  background: $gradient-primary !important;
+  border: none !important;
+  color: $color-white !important;
+  border-radius: $radius-md !important;
+  font-weight: $font-weight-medium;
+  padding: 12px 24px !important;
+  transition: all $transition-fast !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  
+  &:hover, &:focus, &:active {
+    background: $color-gray-800 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+    transform: translateY(1px);
+  }
+  
+  &:disabled {
+    background: $color-gray-300 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+}
+
+// 次按钮 - 白底黑边
+.btn-outline-dark {
+  border-radius: $radius-md !important;
+  font-weight: $font-weight-medium;
+  border-width: 1.5px !important;
+  padding: 11px 24px !important;
+  transition: all $transition-fast !important;
+  
+  &:hover, &:focus, &:active {
+    background-color: $color-gray-100 !important;
+  }
+}
+
+// 危险按钮 - 渐变红
+.btn-danger {
+  background: linear-gradient(135deg, #ff6b6b 0%, $color-danger 100%) !important;
+  border: none !important;
+  border-radius: $radius-md !important;
+  box-shadow: 0 4px 12px rgba($color-danger, 0.3);
+}
+
+// 表单输入框
+.form-control {
+  border: 1.5px solid $color-gray-200 !important;
+  border-radius: $radius-md !important;
+  padding: 14px 16px !important;
+  font-size: $font-size-md !important;
+  min-height: 48px !important;
+  background-color: $color-white !important;
+  transition: all $transition-fast !important;
+  
+  &:focus {
+    border-color: $color-gray-400 !important;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.04) !important;
+  }
+  
+  &::placeholder {
+    color: $color-gray-400;
+    font-size: $font-size-sm;
+  }
+}
+
+// 卡片
+.card {
+  border: none !important;
+  border-radius: $radius-lg !important;
+  box-shadow: $shadow-sm !important;
+  overflow: hidden;
+}
+
+// 徽章
+.badge {
+  font-weight: $font-weight-medium;
+  padding: 4px 10px;
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+}
+
+.badge-danger {
+  background: linear-gradient(135deg, #ff6b6b 0%, $color-danger 100%) !important;
+}
+
+.badge-dark {
+  background: $gradient-primary !important;
+}
+
+// ============================================
+// Modal 弹窗 - 移动端适配（底部滑出样式）
+// ============================================
+.modal {
+  &.show .modal-dialog {
+    transform: translateY(0) !important;
+  }
+  
+  .modal-dialog {
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: translateY(100%) !important;
+    transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1) !important;
+  }
+  
+  .modal-content {
+    border: none !important;
+    border-radius: $radius-xl $radius-xl 0 0 !important;
+    box-shadow: $shadow-modal !important;
+    max-height: 85vh;
+    overflow: hidden;
+  }
+  
+  .modal-body {
+    padding: $space-base !important;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .modal-header,
+  .modal-footer {
+    display: none !important;
+  }
+}
+
+// 遮罩层优化
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: $blur-sm;
+  -webkit-backdrop-filter: $blur-sm;
+  
+  &.show {
+    opacity: 1 !important;
+  }
+}
+
+// 居中弹窗样式
+.modal.modal-center {
+  .modal-dialog {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    bottom: auto !important;
+    right: auto !important;
+    transform: translate(-50%, -50%) scale(0.9) !important;
+    width: calc(100% - #{$space-xl * 2}) !important;
+    max-width: 320px !important;
+    margin: 0 !important;
+  }
+  
+  &.show .modal-dialog {
+    transform: translate(-50%, -50%) scale(1) !important;
+  }
+  
+  .modal-content {
+    border-radius: $radius-lg !important;
+  }
+}
+
+// ============================================
+// 确认对话框 - 移动端适配（居中弹窗）
+// ============================================
+.modal-confirm {
+  .modal-dialog {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    bottom: auto !important;
+    right: auto !important;
+    transform: translate(-50%, -50%) scale(0.9) !important;
+    width: calc(100% - #{$space-xl * 2}) !important;
+    max-width: 300px !important;
+    margin: 0 !important;
+    transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1) !important;
+  }
+  
+  &.show .modal-dialog {
+    transform: translate(-50%, -50%) scale(1) !important;
+  }
+  
+  .modal-content {
+    border-radius: $radius-lg !important;
+    box-shadow: $shadow-xl !important;
+  }
+  
+  .modal-body {
+    padding: 0 !important;
+  }
+}
+
+// ============================================
+// Toast 提示 - 移动端适配
+// ============================================
+.b-toaster {
+  &.b-toaster-top-right,
+  &.b-toaster-top-left,
+  &.b-toaster-top-center {
+    top: calc(#{$safe-area-top} + 8px) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%);
+    max-width: calc(100vw - #{$space-xl * 2});
+    width: auto;
+    min-width: 180px;
+  }
+}
+
+.b-toast {
+  max-width: calc(100vw - 48px) !important;
+  min-width: auto !important;
+  width: auto !important;
+  
+  .toast {
+    border-radius: $radius-sm !important;
+    border: none !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15) !important;
+    overflow: hidden;
+    font-size: $font-size-sm !important;
+    backdrop-filter: $blur-sm;
+    -webkit-backdrop-filter: $blur-sm;
+    width: auto !important;
+    min-width: auto !important;
+  }
+  
+  .toast-header {
+    display: none !important;
+  }
+  
+  .toast-body {
+    padding: 10px 16px !important;
+    text-align: center;
+    font-size: 13px !important;
+    font-weight: $font-weight-normal;
+    line-height: 1.3;
+    white-space: nowrap; // 防止不必要的换行
+  }
+  
+  // 成功状态
+  &.b-toast-success .toast {
+    background: linear-gradient(135deg, #34d399 0%, $color-success 100%) !important;
+    color: $color-white !important;
+  }
+  
+  // 错误状态
+  &.b-toast-danger .toast {
+    background: linear-gradient(135deg, #ff6b6b 0%, $color-danger 100%) !important;
+    color: $color-white !important;
+  }
+  
+  // 警告状态
+  &.b-toast-warning .toast {
+    background: linear-gradient(135deg, #fcd34d 0%, $color-warning 100%) !important;
+    color: $color-white !important;
+  }
+  
+  // 信息状态
+  &.b-toast-info .toast {
+    background: linear-gradient(135deg, #60a5fa 0%, $color-info 100%) !important;
+    color: $color-white !important;
+  }
+}

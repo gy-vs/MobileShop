@@ -1,0 +1,36 @@
+{
+  "name": "mobileshop-h5",
+  "version": "1.0.0",
+  "description": "移动端电商H5应用",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build",
+    "lint": "vue-cli-service lint"
+  },
+  "dependencies": {
+    "vue": "^2.6.14",
+    "vue-router": "^3.5.4",
+    "vuex": "^3.6.2",
+    "vuex-persistedstate": "^4.1.0",
+    "bootstrap": "^4.6.2",
+    "bootstrap-vue": "^2.23.1",
+    "axios": "^1.6.0",
+    "core-js": "^3.33.0"
+  },
+  "devDependencies": {
+    "@vue/cli-plugin-babel": "^4.5.19",
+    "@vue/cli-plugin-router": "^4.5.19",
+    "@vue/cli-plugin-vuex": "^4.5.19",
+    "@vue/cli-service": "^4.5.19",
+    "sass": "^1.32.0",
+    "sass-loader": "^10.4.1",
+    "postcss-pxtorem": "^5.1.1",
+    "amfe-flexible": "^2.2.1",
+    "vue-template-compiler": "^2.6.14"
+  },
+  "browserslist": [
+    "Android >= 4.4",
+    "iOS >= 9"
+  ]
+}
