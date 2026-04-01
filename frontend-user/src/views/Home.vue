@@ -109,8 +109,7 @@ export default {
   },
   methods: {
     handleSearch() {
-      // 跳转搜索页（暂用分类页代替）
-      this.$router.push('/category')
+      this.$router.push('/search')
     },
     
     handleBannerClick(banner) {
