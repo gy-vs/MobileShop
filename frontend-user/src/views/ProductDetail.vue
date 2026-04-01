@@ -69,6 +69,10 @@
           <i class="bi bi-house"></i>
           <span>首页</span>
         </div>
+        <div class="bar-item" @click="handleFavorite">
+          <i :class="isFavorited ? 'bi bi-heart-fill' : 'bi bi-heart'" :style="{ color: isFavorited ? '#dc3545' : '' }"></i>
+          <span>收藏</span>
+        </div>
         <div class="bar-item" @click="$router.push('/cart')">
           <i class="bi bi-cart"></i>
           <span>购物车</span>
@@ -185,13 +189,19 @@ export default {
   },
   computed: {
     ...mapGetters('cart', ['cartCount']),
-    ...mapGetters('user', ['isLoggedIn'])
+    ...mapGetters('user', ['isLoggedIn']),
+    ...mapGetters('favorite', ['isFavorite']),
+
+    isFavorited() {
+      return this.product ? this.isFavorite(this.product.id) : false
+    }
   },
   created() {
     this.loadProduct()
   },
   methods: {
     ...mapActions('cart', ['addToCart']),
+    ...mapActions('favorite', ['toggleFavorite']),
     
     loadProduct() {
       const id = this.$route.params.id
@@ -215,8 +225,13 @@ export default {
       return num
     },
     
-    toggleFavorite() {
-      this.showToast('收藏功能开发中', 'warning')
+    handleFavorite() {
+      if (!this.isLoggedIn) {
+        this.$router.push('/login?redirect=' + this.$route.fullPath)
+        return
+      }
+      const isAdded = this.toggleFavorite(this.product)
+      this.showToast(isAdded ? '已加入收藏' : '已取消收藏', isAdded ? 'success' : 'info')
     },
     
     handleShare() {
@@ -449,7 +464,7 @@ export default {
 
 .bar-left {
   display: flex;
-  gap: $space-lg;
+  gap: $space-base;
 }
 
 .bar-item {
@@ -458,18 +473,19 @@ export default {
   align-items: center;
   justify-content: center;
   position: relative;
-  min-width: 44px; // 移动端最小触摸区域
-  padding: 2px 0; // 上下各增加2的间距
+  min-width: 40px;
+  padding: 2px 0;
   
   i {
-    font-size: clamp(16px, 4.5vw, 20px); // 自适应图标大小
+    font-size: clamp(15px, 4vw, 18px);
     color: $color-gray-dark;
   }
   
   span {
-    font-size: clamp(10px, 2.8vw, 12px); // 自适应文字大小
+    font-size: clamp(9px, 2.5vw, 11px);
     color: $color-gray;
     margin-top: 2px;
+    white-space: nowrap;
   }
   
   &:active {
@@ -502,11 +518,14 @@ export default {
 
 .btn-add-cart,
 .btn-buy-now {
-  height: 36px; // 适配50高度的导航栏
-  padding: 2px 14px; // 上下各2间距
+  height: 36px;
+  padding: 2px 10px;
+  min-width: 76px;
   border-radius: $radius-full;
-  font-size: clamp(12px, 3.2vw, 14px); // 自适应文字大小
+  font-size: clamp(11px, 3vw, 13px);
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .btn-add-cart {
