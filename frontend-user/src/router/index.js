@@ -79,6 +79,18 @@ const routes = [
     meta: { title: '关于我们', depth: 2 }
   },
   {
+    path: '/search',
+    name: 'Search',
+    component: () => import('@/views/Search.vue'),
+    meta: { title: '搜索', depth: 2 }
+  },
+  {
+    path: '/favorites',
+    name: 'Favorite',
+    component: () => import('@/views/Favorite.vue'),
+    meta: { title: '我的收藏', depth: 2, requireAuth: true, showTabBar: true }
+  },
+  {
     path: '*',
     redirect: '/'
   }
