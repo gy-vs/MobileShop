@@ -230,8 +230,9 @@ export default {
         this.$router.push('/login?redirect=' + this.$route.fullPath)
         return
       }
-      const isAdded = this.toggleFavorite(this.product)
-      this.showToast(isAdded ? '已加入收藏' : '已取消收藏', isAdded ? 'success' : 'info')
+      const wasFavorited = this.isFavorited
+      this.toggleFavorite(this.product)
+      this.showToast(wasFavorited ? '已取消收藏' : '已加入收藏', wasFavorited ? 'info' : 'success')
     },
     
     handleShare() {
