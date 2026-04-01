@@ -2,15 +2,9 @@
   <div class="category-page">
     <!-- 搜索栏 -->
     <div class="search-header">
-      <div class="search-input">
+      <div class="search-input" @click="goToSearch">
         <i class="bi bi-search"></i>
-        <input
-          v-model="keyword"
-          type="text"
-          placeholder="搜索商品"
-          @input="handleSearch"
-        />
-        <i v-if="keyword" class="bi bi-x-circle-fill clear-btn" @click="clearKeyword"></i>
+        <span class="search-placeholder">搜索商品</span>
       </div>
     </div>
     
@@ -90,7 +84,6 @@ export default {
   },
   data() {
     return {
-      keyword: '',
       currentCategory: '全部',
       categoryList: [{ id: 0, name: '全部' }, ...categories.filter(c => c.name !== '更多')],
       products
@@ -103,12 +96,6 @@ export default {
       // 按分类过滤
       if (this.currentCategory && this.currentCategory !== '全部') {
         list = list.filter(p => p.category === this.currentCategory)
-      }
-      
-      // 按关键词过滤
-      if (this.keyword) {
-        const kw = this.keyword.toLowerCase()
-        list = list.filter(p => p.name.toLowerCase().includes(kw))
       }
       
       return list
@@ -126,12 +113,8 @@ export default {
       this.currentCategory = name
     },
     
-    handleSearch() {
-      // 实时搜索，已通过computed实现
-    },
-    
-    clearKeyword() {
-      this.keyword = ''
+    goToSearch() {
+      this.$router.push('/search')
     },
     
     goToDetail(id) {
@@ -183,10 +166,10 @@ export default {
   align-items: center;
   padding: 0 $space-base;
   transition: all $transition-fast;
+  cursor: pointer;
   
-  &:focus-within {
-    background-color: $color-white;
-    box-shadow: 0 0 0 2px $color-gray-200;
+  &:active {
+    background-color: $color-gray-200;
   }
   
   > i {
@@ -195,27 +178,11 @@ export default {
     flex-shrink: 0;
   }
   
-  input {
+  .search-placeholder {
     flex: 1;
     margin: 0 $space-sm;
     font-size: $font-size-base;
-    color: $color-gray-800;
-    
-    &::placeholder {
-      color: $color-gray-400;
-    }
-  }
-  
-  .clear-btn {
     color: $color-gray-400;
-    cursor: pointer;
-    padding: $space-sm;
-    margin: -#{$space-sm};
-    transition: color $transition-fast;
-    
-    &:active {
-      color: $color-gray-600;
-    }
   }
 }
 

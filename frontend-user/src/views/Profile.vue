@@ -21,6 +21,11 @@
         <span>我的订单</span>
         <i class="bi bi-chevron-right"></i>
       </div>
+      <div class="menu-item" @click="handleMenuClick('/favorites')">
+        <i class="bi bi-heart"></i>
+        <span>我的收藏</span>
+        <i class="bi bi-chevron-right"></i>
+      </div>
       <div class="menu-item" @click="handleMenuClick('/address')">
         <i class="bi bi-geo-alt"></i>
         <span>收货地址</span>
