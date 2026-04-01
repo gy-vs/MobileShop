@@ -1,16 +1,15 @@
 <template>
-  <div class="product-card" @click="handleClick">
-    <div class="product-image">
+  <div class="product-card">
+    <div class="product-image" @click="handleClick">
       <img :src="product.image" :alt="product.name" loading="lazy" />
       <span v-if="product.tag" class="product-tag" :class="tagClass">
         {{ product.tag }}
       </span>
-      <!-- 收藏按钮 -->
-      <div class="product-favorite">
-        <i class="bi bi-heart"></i>
+      <div class="product-favorite" @click.stop="handleToggleFavorite">
+        <i :class="isFavorited ? 'bi bi-heart-fill' : 'bi bi-heart'"></i>
       </div>
     </div>
-    <div class="product-info">
+    <div class="product-info" @click="handleClick">
       <div class="product-name">{{ product.name }}</div>
       <div class="product-meta">
         <div class="product-price-row">
@@ -30,6 +29,8 @@
 </template>
 
 <script>
+import { mapGetters, mapActions } from 'vuex'
+
 export default {
   name: 'ProductCard',
   props: {
@@ -39,6 +40,11 @@ export default {
     }
   },
   computed: {
+    ...mapGetters('user', ['isLoggedIn']),
+    ...mapGetters('favorite', ['isFavorite']),
+    isFavorited() {
+      return this.isFavorite(this.product.id)
+    },
     tagClass() {
       const tagMap = {
         '热卖': 'tag-hot',
@@ -49,8 +55,16 @@ export default {
     }
   },
   methods: {
+    ...mapActions('favorite', ['toggleFavorite']),
     handleClick() {
       this.$router.push(`/product/${this.product.id}`)
+    },
+    handleToggleFavorite() {
+      if (!this.isLoggedIn) {
+        this.$router.push('/login?redirect=' + this.$route.fullPath)
+        return
+      }
+      this.toggleFavorite(this.product)
     },
     formatPrice(price) {
       const parts = price.toFixed(2).split('.')
@@ -112,18 +126,18 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0;
-  transform: scale(0.8);
+  opacity: 1;
+  transform: scale(1);
   transition: all $transition-fast;
+  z-index: 10;
   
   i {
     font-size: 14px;
     color: $color-gray-500;
-  }
-  
-  .product-card:active & {
-    opacity: 1;
-    transform: scale(1);
+    
+    &.bi-heart-fill {
+      color: $color-danger;
+    }
   }
 }
 

@@ -7,6 +7,8 @@ import user from './modules/user'
 import cart from './modules/cart'
 import address from './modules/address'
 import order from './modules/order'
+import search from './modules/search'
+import favorite from './modules/favorite'
 
 Vue.use(Vuex)
 
@@ -15,12 +17,14 @@ export default new Vuex.Store({
     user,
     cart,
     address,
-    order
+    order,
+    search,
+    favorite
   },
   plugins: [
     createPersistedState({
       key: 'mobileshop',
-      paths: ['user', 'cart', 'address', 'order']  // 持久化所有模块
+      paths: ['user', 'cart', 'address', 'order', 'search', 'favorite']  // 持久化所有模块
     })
   ]
 })
